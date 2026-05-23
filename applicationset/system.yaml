@@ -28,8 +28,8 @@ spec:
         {{ if eq .config.type "helm" }}
         helm:
           valueFiles:
-            - values.yaml
-            - values-{{ index .metadata.labels "region"}}.yaml
+            - 'values.yaml'
+            - 'values-{{ index .metadata.labels "region"}}.yaml'
         {{ end }}
 
         {{ if eq .config.type "kustomize" }}
