@@ -24,19 +24,6 @@ spec:
         repoURL: '{{url}}'
         targetRevision: HEAD
         path: "{{appName}}"
-
-        {{ if eq .config.type "helm" }}
-        helm:
-          valueFiles:
-            - 'values.yaml'
-            - 'values-{{ index .metadata.labels "region"}}.yaml'
-        {{ end }}
-
-        {{ if eq .config.type "kustomize" }}
-        kustomize:
-          # Automatically applies regional overlays if you use them
-          path: '{{ .path.path }}/overlays/{{ index .metadata.labels "region" }}'
-        {{ end }}
       destination:
         name: "{{ name }}"
         namespace: "{{ namespace }}"
@@ -46,3 +33,18 @@ spec:
           selfHeal: true
         syncOptions:
           - CreateNamespace=true
+  templatePatch: |
+    spec:
+      source:   
+        {{ if eq .config.type "helm" }}
+        helm:
+          valueFiles:
+            - 'values.yaml'
+            - 'values-{{ index .metadata.labels "region"}}.yaml'
+        {{- end }}
+
+        {{ if eq .config.type "kustomize" }}
+        kustomize:
+          # Automatically applies regional overlays if you use them
+          path: '{{ .path.path }}/overlays/{{ index .metadata.labels "region" }}'
+        {{- end }}
