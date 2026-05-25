@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bootstrap
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io # Deletes child appsets if root is deleted
+spec:
+  project: system
+  source:
+    repoURL: file:///tmp/local-git-repo/cluster-setup
+    targetRevision: main
+    path: apps
+    directory:
+      recurse: true
+      include: '**/appset.yaml' # only sync the appset.yaml files
+  destination:
+    server: https://kubernetes.default.svc # ApplicationSets MUST be deployed to the control plane (cluster1)
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
