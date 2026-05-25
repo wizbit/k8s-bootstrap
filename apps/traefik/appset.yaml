@@ -10,7 +10,7 @@ spec:
     - clusters: {}
   template:
     metadata:
-      name: '{{cluster}}-traefik'
+      name: '{{name}}-traefik'
     spec:
       project: system
       sources:
@@ -20,7 +20,7 @@ spec:
           helm:
             valueFiles:
               - '$values/apps/traefik/values.yaml'
-              - '$values/apps/traefik/values-{{cluster}}.yaml' # allow cluster specify values if needed
+              - '$values/apps/traefik/values-{{name}}.yaml' # allow cluster specify values if needed
         - repoURL: file:///tmp/local-git-repo/cluster-setup
           targetRevision: HEAD
           ref: values
