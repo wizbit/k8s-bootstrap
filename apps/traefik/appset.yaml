@@ -26,7 +26,7 @@ spec:
           ref: values
 
       destination:
-        server: '{{ url }}'
+        server: '{{ server }}'
         namespace: traefik
       syncPolicy:
         automated:
