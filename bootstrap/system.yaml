@@ -15,7 +15,7 @@ spec:
       recurse: true
       include: '**/appset.yaml' # only sync the appset.yaml files
   destination:
-    server: https://kubernetes.default.svc # ApplicationSets MUST be deployed to the control plane (cluster1)
+    name: cluster1 # ApplicationSets MUST be deployed to the control plane (cluster1)
     namespace: argocd
   syncPolicy:
     automated:
