@@ -4,47 +4,28 @@ metadata:
   name: system
 spec:
   goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
   generators:
-    - matrix:
-      generators:
-        - git:
-            repoURL: file:///tmp/local-git-repo/cluster-setup
-            revision: HEAD
-            files:
-              - path: "apps/**/config.json"
-        - clusters: {}
+    - git:
+        repoURL: file:///tmp/local-git-repo/cluster-setup
+        revision: HEAD
+        directories:
+          - path: "apps/*"
   template:
     metadata:
-      name: '{{ .config.name }}-{{ appName }}'
-      annotations:
-        argocd.argoproj.io/manifest-generate-paths: ".;.."
+      name: '{{ index .path.segments 1 }}-{{ .name }}'
     spec:
       project: system
       source:
         repoURL: '{{url}}'
         targetRevision: HEAD
-        path: "{{appName}}"
+        path: "{{ .path.path }}"
       destination:
-        name: "{{ name }}"
-        namespace: "{{ namespace }}"
+        name: "{{ .server }}"
+        namespace: "{{ index .path.segments 1 }}"
       syncPolicy:
         automated:
           prune: true
           selfHeal: true
         syncOptions:
           - CreateNamespace=true
-  templatePatch: |
-    spec:
-      source:   
-        {{ if eq .config.type "helm" }}
-        helm:
-          valueFiles:
-            - 'values.yaml'
-            - 'values-{{ index .metadata.labels "region"}}.yaml'
-        {{- end }}
-
-        {{ if eq .config.type "kustomize" }}
-        kustomize:
-          # Automatically applies regional overlays if you use them
-          path: '{{ .path.path }}/overlays/{{ index .metadata.labels "region" }}'
-        {{- end }}

@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: file://tmp/local-git-repo/cluster-setup
+    repoURL: file:///tmp/local-git-repo/cluster-setup
     targetRevision: HEAD
-    path: argocd-infra  # Points to the folder containing your ApplicationSet(s)
+    path: applicationset
   destination:
     server: https://default.svc
     namespace: argocd

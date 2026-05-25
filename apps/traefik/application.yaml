@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: traefik
+  namespace: argcd
+  finalizers:
+    - resource-finializer.argocd.argoproj.io
+spec:
+  generators:
+    - clusters: {}
+  template:
+    metadata:
+      name: '{{cluster}}-traefik'
+    spec:
+      project: system
+      sources:
+        - repoURL: 'oci://ghcr.io/traefik/helm/traefik'
+          chart: traefik
+          targetRevision: 40.2.0
+          helm:
+            valueFiles:
+              - '$values/apps/traefik/values.yaml'
+              - '$values/apps/traefik/values-{{cluster}}.yaml' # allow cluster specify values if needed
+        - repoURL: file:///tmp/local-git-repo/cluster-setup
+          targetRevision: HEAD
+          ref: values
+
+      destination:
+        server: '{{ url }}'
+        namespace: traefik
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

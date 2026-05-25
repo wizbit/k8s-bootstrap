@@ -11,14 +11,6 @@ api:
   dashboard: true
   insecure: false
 
-ingressRoute:
-  dashboard:
-    enabled: true
-    matchRule: Host(`dashboard.docker.localhost`)
-    entryPoints:
-      - web
-      - websecure
-
 providers:
   kubernetesCRD:
     enabled: true

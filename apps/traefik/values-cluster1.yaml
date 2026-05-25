@@ -1,0 +1,7 @@
+ingressRoute:
+  dashboard:
+    enabled: true
+    matchRule: Host(`dashboard-c1.docker.localhost`)
+    entryPoints:
+      - web
+      - websecure
