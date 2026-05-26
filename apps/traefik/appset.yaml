@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
   name: traefik
-  namespace: argocd
+  namespace: bootstrap
 spec:
   generators:
     - clusters:
@@ -13,7 +13,7 @@ spec:
     metadata:
       name: '{{name}}-traefik'
     spec:
-      project: system
+      project: bootstrap
       sources:
         - repoURL: 'oci://ghcr.io/traefik/helm/traefik'
           chart: traefik
