@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: keda-http-addon
+  name: keda
   namespace: argocd
   finalizers:
     - resource-finializer.argocd.argoproj.io
@@ -13,13 +13,12 @@ spec:
             argocd.argoproj.io/secret-type: cluster
   template:
     metadata:
-      name: '{{name}}-keda-http-addon'
+      name: '{{name}}-keda'
     spec:
       project: system
       sources:
-        - repoURL: 'https://kedacore.github.io/charts'
-          chart: keda-add-ons-http
-          targetRevision: 2.19.0
+        - repoURL: 'https://github.com/kedacore/keda/releases/download/v2.19.0/keda-2.19.0.yaml'
+        - repoURL: 'https://github.com/kedacore/http-add-on/releases/download/v0.14.0/keda-add-ons-http-0.14.0.yaml'
       destination:
         server: '{{ server }}'
         namespace: keda
@@ -29,3 +28,4 @@ spec:
           selfHeal: true
         syncOptions:
           - CreateNamespace=true
+          - ServerSideApply=true
