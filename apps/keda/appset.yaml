@@ -15,8 +15,9 @@ spec:
     spec:
       project: system
       sources:
-        - repoURL: 'https://github.com/kedacore/keda/releases/download/v2.19.0/keda-2.19.0.yaml'
-        - repoURL: 'https://github.com/kedacore/http-add-on/releases/download/v0.14.0/keda-add-ons-http-0.14.0.yaml'
+        - repoURL: file:///tmp/local-git-repo/cluster-setup
+          targetRevision: HEAD
+          path: apps/keda
       destination:
         server: '{{ server }}'
         namespace: keda
