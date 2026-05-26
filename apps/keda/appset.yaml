@@ -3,8 +3,6 @@ kind: ApplicationSet
 metadata:
   name: keda
   namespace: argocd
-  finalizers:
-    - resource-finializer.argocd.argoproj.io
 spec:
   generators:
     - clusters:
