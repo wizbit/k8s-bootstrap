@@ -17,9 +17,7 @@ spec:
     spec:
       project: system
       sources:
-        - repoURL: 'https://kedacore.github.io/charts'
-          chart: keda
-          targetRevision: 2.19.0
+        - repoURL: 'https://github.com/kedacore/keda/releases/download/v2.19.0/keda-2.19.0.yaml'
       destination:
         server: '{{ server }}'
         namespace: keda
