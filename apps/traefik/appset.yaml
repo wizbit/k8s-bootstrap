@@ -19,6 +19,7 @@ spec:
           chart: traefik
           targetRevision: 40.2.0
           helm:
+            ignoreMissingValueFiles: true
             valueFiles:
               - '$values/apps/traefik/values.yaml'
               - '$values/apps/traefik/values-{{name}}.yaml' # allow cluster specify values if needed
