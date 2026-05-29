@@ -8,7 +8,7 @@ metadata:
 spec:
   project: bootstrap
   source:
-    repoURL: file:///tmp/local-git-repo/cluster-setup
+    repoURL: https://github.com/wizbit/k8s-bootstrap
     targetRevision: main
     path: apps
     directory:

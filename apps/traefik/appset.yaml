@@ -25,7 +25,7 @@ spec:
             valueFiles:
               - '$values/apps/traefik/values.yaml'
               - '$values/apps/traefik/values-{{name}}.yaml' # allow cluster specify values if needed
-        - repoURL: file:///tmp/local-git-repo/cluster-setup
+        - repoURL: https://github.com/wizbit/k8s-bootstrap
           targetRevision: HEAD
           ref: values
 

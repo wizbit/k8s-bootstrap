@@ -17,7 +17,7 @@ spec:
     spec:
       project: bootstrap
       sources:
-        - repoURL: file:///tmp/local-git-repo/cluster-setup
+        - repoURL: https://github.com/wizbit/k8s-bootstrap
           targetRevision: HEAD
           path: apps/keda
       destination:
