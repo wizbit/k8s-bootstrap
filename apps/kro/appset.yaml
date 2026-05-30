@@ -13,7 +13,7 @@ spec:
             argocd.argoproj.io/secret-type: cluster
   template:
     metadata:
-      name: '{{name}}-cert-manager'
+      name: '{{name}}-kro'
     spec:
       project: bootstrap
       sources:
