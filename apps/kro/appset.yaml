@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kro
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            argocd.argoproj.io/secret-type: cluster
+  template:
+    metadata:
+      name: '{{name}}-cert-manager'
+    spec:
+      project: bootstrap
+      sources:
+        - repoURL: 'oci://registry.k8s.io/kro/charts/kro'
+          chart: kro
+          targetRevision: 0.9.1
+          helm:
+            parameters:
+              - name: crds.enabled
+                value: "true"
+      destination:
+        server: '{{ server }}'
+        namespace: kro-system
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
